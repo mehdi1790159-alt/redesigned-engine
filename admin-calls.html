@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تماس‌ها | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row">
+    <span class="muted">پنل پشتیبان</span>
+    <a class="btn small" href="/admin/applications.html">پرونده‌ها</a>
+    <a class="btn small" href="/admin/calls.html">تماس‌ها</a>
+    <a class="btn small" href="/admin/operator.html">ابزار اپراتور</a>
+    <a class="btn small" href="/admin/finance.html">مالی</a>
+    <a class="btn small" href="/admin/report.html">گزارش</a>
+    <a class="btn small" href="/admin/contract.html">قالب قرارداد</a>
+    <a class="btn small" href="/admin/leads.html">کاتالوگ</a>
+  </div>
+</header>
+<main class="page">
+  <div id="denied" class="card" hidden>
+    <h2>دسترسی مجاز نیست</h2>
+    <a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a>
+  </div>
+  <div id="app" class="stack" hidden>
+    <h1>تماس‌ها</h1>
+    <p id="cfg" class="muted"></p>
+    <div class="tabs" role="tablist" aria-label="فیلتر تماس‌ها">
+      <button class="tab on" type="button" data-f="all">همهٔ تماس‌ها</button>
+      <button class="tab" type="button" data-f="missed">از دست رفته (پیگیری‌نشده)</button>
+      <button class="tab" type="button" data-f="mine">تماس‌های داخلی من</button>
+    </div>
+    <div id="loading" class="loading" role="status">در حال بارگذاری...</div>
+    <div id="list-error" role="alert"></div>
+    <div id="calls" class="stack"></div>
+    <div id="empty" class="empty" hidden>تماسی ثبت نشده است.</div>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/admin-calls.js"></script>
+<script src="/js/admin-calls-page.js"></script>
+</body>
+</html>

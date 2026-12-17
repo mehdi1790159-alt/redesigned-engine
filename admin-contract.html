@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالب قراردادها | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar noprint">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row">
+    <span class="muted">پنل پشتیبان</span>
+    <a class="btn small" href="/admin/applications.html">پرونده‌ها</a>
+    <a class="btn small" href="/admin/report.html">گزارش</a>
+    <a class="btn small" href="/admin/contract.html">قالب قرارداد</a>
+    <a class="btn small" href="/admin/cheque.html">چاپ چک</a>
+    <a class="btn small" href="/admin/forms.html">فرم‌های چاپی</a>
+    <button class="btn small" id="logout" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="noprint">
+    <h1>قالب قراردادها</h1>
+    <p class="muted">اطلاعات حقوقی شرکت که در همهٔ قراردادها درج می‌شود، و پیش‌نمایش متن قراردادها برای بازبینی وکیل. متن‌ها تا تأیید وکیل پیش‌نویس است.</p>
+  </div>
+
+  <div id="denied" class="card" hidden>
+    <h2>دسترسی مجاز نیست</h2>
+    <p id="denied-text" class="muted"></p>
+    <a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a>
+  </div>
+
+  <div id="app" class="stack" hidden>
+    <div class="row noprint" id="tabs">
+      <button class="btn small primary" type="button" data-tab="company">اطلاعات شرکت</button>
+      <button class="btn small" type="button" data-tab="preview">پیش‌نمایش قالب‌ها</button>
+    </div>
+    <section id="tab-company" class="stack"></section>
+    <section id="tab-preview" class="stack" hidden></section>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/admin-contract.js"></script>
+</body>
+</html>

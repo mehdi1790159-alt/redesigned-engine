@@ -1,0 +1,747 @@
+/* ==========================================================================
+   صفحه مجلل تماس رایگان میعاد خودرو (call.css)
+   طراحی اختصاصی سازگار کامل با استانداردهای سئو و سیاست امنیت محتوا (CSP)
+   ========================================================================== */
+
+:root {
+  --call-bg-dark: #0A0A0B;
+  --call-card-bg: #121622;
+  --call-card-hover: #171d2c;
+  --call-gold: #d4af37;
+  --call-gold-light: #fef08a;
+  --call-gold-glow: rgba(212, 175, 55, 0.25);
+  --call-emerald: #10b981;
+  --call-emerald-dark: #059669;
+  --call-emerald-light: #34d399;
+  --call-emerald-glow: rgba(16, 185, 129, 0.35);
+  --call-border: rgba(255, 255, 255, 0.1);
+  --call-text-main: #f8fafc;
+  --call-text-muted: #94a3b8;
+}
+
+body.call-page {
+  background-color: var(--call-bg-dark);
+  color: var(--call-text-main);
+  font-family: inherit;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 55%),
+    radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 45%);
+}
+
+.call-header {
+  border-bottom: 1px solid var(--call-border);
+  background: rgba(10, 10, 11, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.call-header-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.call-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.call-logo {
+  border-radius: 10px;
+  box-shadow: 0 0 16px rgba(229, 36, 59, 0.3);
+}
+
+.call-brand-title {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.call-brand-title em {
+  font-style: normal;
+  color: #e5243b;
+}
+
+.call-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.call-nav-link {
+  color: var(--call-text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.call-nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.call-nav-link.direct-call-link {
+  color: var(--call-emerald-light);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.call-nav-link.direct-call-link:hover {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: var(--call-emerald);
+}
+
+/* بدنه اصلی */
+.call-main {
+  flex: 1;
+  padding: 40px 20px 60px;
+}
+
+.call-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* بنر عنوان و لوگوی تلفن رومیزی */
+.call-hero {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.call-emblem-wrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.call-emblem-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--call-emerald-glow) 0%, transparent 70%);
+  animation: callEmblemPulse 3s ease-in-out infinite;
+}
+
+@keyframes callEmblemPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.call-emblem-svg {
+  width: 82px;
+  height: 82px;
+  filter: drop-shadow(0 6px 16px rgba(16, 185, 129, 0.45));
+}
+
+.call-handset {
+  transform-origin: 20px 26px;
+  animation: callHandsetVibrate 4s ease-in-out infinite;
+}
+
+@keyframes callHandsetVibrate {
+  0%, 85%, 100% { transform: rotate(0deg); }
+  88%, 94% { transform: rotate(-5deg); }
+  91%, 97% { transform: rotate(5deg); }
+}
+
+.call-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--call-gold);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.call-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--call-emerald-light);
+  box-shadow: 0 0 8px var(--call-emerald-light);
+}
+
+.call-title {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.45;
+  color: #ffffff;
+  margin: 0 0 16px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.call-guarantee-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(212, 175, 55, 0.08) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 14px;
+  padding: 14px 20px;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: right;
+}
+
+.call-guarantee-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.call-guarantee-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #f1f5f9;
+  font-weight: 500;
+}
+
+/* کارت اصلی فرم و گزینه‌ها */
+.call-card-box {
+  background: var(--call-card-bg);
+  border: 1px solid var(--call-border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.call-step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.call-step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--call-emerald), var(--call-emerald-dark));
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.call-step-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* دپارتمان‌ها */
+.call-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 720px) {
+  .call-dept-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.call-dept-card {
+  background: #171d2b;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  outline: none;
+}
+
+.call-dept-card:hover {
+  background: var(--call-card-hover);
+  border-color: rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+}
+
+.call-dept-card.selected {
+  background: linear-gradient(160deg, rgba(16, 185, 129, 0.15) 0%, rgba(23, 29, 43, 0.95) 100%);
+  border-color: var(--call-emerald);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.22);
+}
+
+.call-dept-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.call-dept-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.call-dept-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sales-icon { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.documents-icon { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+.delivery-icon { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.finance-icon { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+.legal-icon { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
+.ceo-icon { background: rgba(212, 175, 55, 0.18); color: #fbbf24; }
+.voicemail-icon { background: rgba(100, 116, 139, 0.25); color: #cbd5e1; }
+.operator-icon { background: rgba(20, 184, 166, 0.2); color: #2dd4bf; }
+
+.call-dept-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.call-dept-tag {
+  display: block;
+  font-size: 11px;
+  color: var(--call-text-muted);
+  margin-top: 2px;
+}
+
+.call-radio-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #4b5563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.call-dept-card.selected .call-radio-circle {
+  border-color: var(--call-emerald);
+  background: var(--call-emerald);
+}
+
+.call-radio-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: none;
+}
+
+.call-dept-card.selected .call-radio-dot {
+  display: block;
+}
+
+.call-dept-desc {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0 0 14px;
+  flex: 1;
+}
+
+.call-exts-row {
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  padding-top: 10px;
+}
+
+.call-exts-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--call-gold);
+  margin-bottom: 6px;
+}
+
+.call-chips-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.call-chip {
+  background: #242c3d;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.call-chip:hover {
+  background: #2e384d;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.call-chip.active {
+  background: var(--call-emerald);
+  color: #ffffff;
+  border-color: var(--call-emerald-light);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+}
+
+/* فرم وارد کردن شماره */
+.call-submit-form {
+  border-top: 1px solid var(--call-border);
+  padding-top: 26px;
+  margin-bottom: 24px;
+}
+
+.call-input-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 720px) {
+  .call-input-row {
+    flex-direction: column;
+  }
+}
+
+.call-input-box {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #192132;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 0 16px;
+  transition: all 0.2s ease;
+}
+
+.call-input-box:focus-within {
+  border-color: var(--call-emerald);
+  background: #1c263a;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.25);
+}
+
+.call-input-prefix {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--call-emerald-light);
+  direction: ltr;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  margin-left: 10px;
+}
+
+.call-input-field {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  direction: ltr;
+  text-align: right;
+  padding: 14px 0;
+  font-family: inherit;
+}
+
+.call-input-field::placeholder {
+  color: #64748b;
+  letter-spacing: 0;
+}
+
+.call-action-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 0 28px;
+  min-height: 54px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+  white-space: nowrap;
+}
+
+.call-action-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.45);
+}
+
+.call-action-btn:active {
+  transform: translateY(0);
+}
+
+.call-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.call-btn-svg {
+  flex-shrink: 0;
+}
+
+/* آلرت پیام */
+.call-alert {
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  animation: callFadeIn 0.3s ease;
+}
+
+@keyframes callFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.call-alert.error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.call-alert.success {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+.call-alert.info {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: #93c5fd;
+}
+
+/* پنل تماس مستقیم تلفن شرکت */
+.call-direct-panel {
+  background: #0f1420;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.call-direct-title {
+  display: block;
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.call-direct-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--call-text-muted);
+}
+
+.call-direct-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.call-tel-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid var(--call-gold);
+  color: var(--call-gold);
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.call-tel-btn:hover {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: var(--call-gold-light);
+  color: #ffffff;
+}
+
+.call-ext-pill {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.call-ext-pill strong {
+  color: var(--call-emerald-light);
+  font-size: 16px;
+}
+
+/* پاورقی */
+.call-footer {
+  border-top: 1px solid var(--call-border);
+  padding: 24px 20px;
+  text-align: center;
+  color: var(--call-text-muted);
+  font-size: 13px;
+  margin-top: auto;
+}
+
+.call-footer a {
+  color: var(--call-emerald-light);
+  text-decoration: none;
+  margin-right: 6px;
+}
+
+.call-footer a:hover {
+  text-decoration: underline;
+}
+
+/* نشانگر خط اتصال */
+.call-target-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-size: 0.82rem;
+  color: #34d399;
+}
+.call-target-badge.highlight {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: rgba(212, 175, 55, 0.35);
+  color: #fbbf24;
+}
+.call-target-badge strong {
+  font-weight: 800;
+  color: #ffffff;
+}
+.call-tel-btn.secondary {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.35);
+  color: #fbbf24;
+}
+.call-tel-btn.secondary:hover {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
+.call-dept-card:focus-visible {
+  border-color: var(--call-gold-light);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+}
+
+.call-phone-help {
+  margin: -4px 0 14px;
+  color: var(--call-text-muted);
+  font-size: 12px;
+}
+
+.call-voicemail-note {
+  margin: 0 0 24px;
+  padding: 15px 18px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.1);
+  color: #fef3c7;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.call-submit-form[hidden],
+.call-voicemail-note[hidden],
+.call-alert[hidden] {
+  display: none !important;
+}
+
+.call-direct-actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .call-header-container { padding: 10px 12px; }
+  .call-header-nav .call-nav-link:not(.direct-call-link) { display: none; }
+  .call-brand-title { font-size: 17px; }
+  .call-logo { width: 38px; height: 38px; }
+  .call-main { padding: 24px 12px 40px; }
+  .call-title { font-size: 22px; }
+  .call-card-box { padding: 20px 14px; border-radius: 16px; }
+  .call-step-title { font-size: 15px; line-height: 1.7; }
+  .call-dept-card { padding: 14px; }
+  .call-action-btn { width: 100%; min-height: 58px; padding: 10px 16px; white-space: normal; line-height: 1.7; }
+  .call-input-box { min-height: 56px; }
+  .call-direct-panel { padding: 16px; }
+  .call-direct-actions { width: 100%; align-items: stretch; flex-direction: column; }
+  .call-tel-btn { justify-content: center; text-align: center; line-height: 1.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call-emblem-halo, .call-handset { animation: none; }
+  .call-dept-card, .call-action-btn { transition: none; }
+}
+
