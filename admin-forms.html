@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فرم‌های چاپی پرونده | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  #sheet { display: none; }
+  .fm-page { page-break-after: always; break-after: page; padding: 12mm 14mm; font-size: 11pt; line-height: 1.7; color: #000; background: #fff; }
+  .fm-half { padding-top: 10mm; }
+  .fm-head { border-bottom: 2px solid #000; margin-bottom: 6mm; padding-bottom: 3mm; }
+  .fm-title { font-size: 16pt; font-weight: 700; }
+  .fm-sub { font-size: 10pt; margin-bottom: 2mm; }
+  .fm-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+  .fm-line { display: flex; gap: 3mm; border-bottom: 1px dotted #555; min-height: 8mm; align-items: flex-end; margin: 1mm 0; }
+  .fm-l { white-space: nowrap; font-size: 10pt; }
+  .fm-v { flex: 1; font-weight: 700; }
+  .fm-p { margin: 3mm 0; text-align: justify; }
+  .fm-sec { font-weight: 700; margin-top: 4mm; border-bottom: 1px solid #000; }
+  .fm-checks { margin: 3mm 0; }
+  .fm-ck { display: flex; gap: 3mm; align-items: center; margin: 1.5mm 0; }
+  .fm-box { width: 4.5mm; height: 4.5mm; border: 1px solid #000; display: inline-block; flex: none; }
+  .fm-note { margin-top: 3mm; font-weight: 700; }
+  .fm-blank { border-bottom: 1px dotted #555; height: 8mm; }
+  .fm-sign { display: flex; gap: 6mm; margin-top: 12mm; }
+  .fm-sbox { flex: 1; text-align: center; font-size: 10pt; }
+  .fm-sline { border-bottom: 1px solid #000; height: 16mm; }
+  .fm-sd { font-size: 9pt; margin-top: 1mm; }
+  .fm-q { display: flex; justify-content: space-between; border-bottom: 1px dotted #555; padding: 2mm 0; }
+  .fm-rate { letter-spacing: 3mm; }
+  .fm-secret { border: 3px double #000; }
+  @media print {
+    @page { size: A4; margin: 0; }
+    html, body { background: #fff !important; margin: 0; }
+    body > *:not(#sheet) { display: none !important; }
+    #sheet { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar noprint">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row"><span class="muted">پنل پشتیبان</span><a class="btn small" href="/admin/applications.html">پرونده‌ها</a><button class="btn small" id="logout" type="button" hidden>خروج</button></div>
+</header>
+<main class="page">
+  <div class="noprint"><h1>فرم‌های چاپی پرونده</h1><p class="muted">فرم‌ها پیش از ساعت و تاریخ بازدید خودرو چاپ می‌شود. مشخصات پرونده خودکار پر می‌شود و بقیه با دست تکمیل می‌شود.</p></div>
+  <div id="denied" class="card" hidden><h2>دسترسی مجاز نیست</h2><p id="denied-text" class="muted"></p><a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a></div>
+  <div id="app" class="stack noprint" hidden></div>
+</main>
+<div id="sheet"></div>
+<script src="/js/api.js"></script>
+<script src="/js/jalali.js"></script>
+<script src="/js/admin-forms.js"></script>
+</body>
+</html>

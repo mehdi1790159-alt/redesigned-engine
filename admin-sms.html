@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متن پیامک‌های پیگیری | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row"><a class="btn small" href="/admin/applications.html">پرونده‌ها</a>
+    <a class="btn small" href="/admin/calls.html">تماس‌ها</a>
+    <a class="btn small" href="/admin/operator.html">ابزار اپراتور</a>
+    <a class="btn small" href="/admin/finance.html">مالی</a>
+    <a class="btn small" href="/admin/report.html">گزارش</a>
+    <a class="btn small" href="/admin/contract.html">قالب قرارداد</a>
+    <a class="btn small" href="/admin/chat.html">دانش چت‌بات</a></div>
+</header>
+<main class="page">
+  <div id="denied" class="card" hidden>
+    <h2>فقط مدیر</h2>
+    <a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a>
+  </div>
+  <div id="app" class="stack" hidden>
+    <h1>متن پیامک‌های آماده</h1>
+    <p class="muted">کارکنان فقط از همین پیام‌ها برای پیگیری استفاده می‌کنند. لینک سایت و نام شرکت خودکار اضافه می‌شود؛ لینک ننویسید.</p>
+    <div id="list" class="stack"></div>
+    <section class="card stack">
+      <h2>اطلاعات تماس شرکت</h2>
+      <label>تلفن <input id="c-phone" type="text" maxlength="30" dir="ltr"></label>
+      <label>شمارهٔ واتساپ (با کد کشور، مثلاً 989121234567) <input id="c-wa" type="text" maxlength="20" dir="ltr"></label>
+      <label>اینستاگرام (شناسهٔ انگلیسی مثل miaadkhodro برای لینک؛ یا فقط نام) <input id="c-ig" type="text" maxlength="60"></label>
+      <label>ربات تلگرام (شناسهٔ انگلیسی بدون @) <input id="c-tg" type="text" maxlength="40" dir="ltr"></label>
+      <label>نشانی <input id="c-address" type="text" maxlength="300"></label>
+      <label>ساعت کاری <input id="c-hours" type="text" maxlength="100"></label>
+      <button class="btn primary" id="c-save" type="button">ذخیره</button>
+      <div id="c-msg" role="status"></div>
+    </section>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/admin-calls.js"></script>
+<script src="/js/admin-sms.js"></script>
+</body>
+</html>
