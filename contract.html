@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>جزئیات پرونده و قرارداد | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row"><a class="btn small" href="/panel.html">پرونده‌های من</a></div>
+</header>
+<main class="page">
+  <div>
+    <h1>جزئیات پرونده</h1>
+    <p class="muted" id="car-line"></p>
+  </div>
+  <div id="loading" class="loading" role="status">در حال بارگذاری...</div>
+  <div id="load-error" role="alert"></div>
+  <div id="stepper"></div>
+  <p id="hint"></p>
+  <section id="appt" class="card stack" hidden></section>
+  <div id="contracts" class="stack"></div>
+  <section id="pays" class="card stack" hidden></section>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/labels.js"></script>
+<script src="/js/contract.js"></script>
+<script src="/js/chat-widget.js"></script>
+</body>
+</html>

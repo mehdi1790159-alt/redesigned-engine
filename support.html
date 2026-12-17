@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>شکایت و درخواست خودرو | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row"><a class="btn small" href="/panel.html">پرونده‌های من</a></div>
+</header>
+<main class="page">
+  <div id="denied" class="card" hidden>
+    <h2>ابتدا وارد شوید</h2>
+    <a class="btn primary" href="/login.html?next=%2Fsupport.html">ورود مشتری</a>
+  </div>
+  <div id="app" class="stack" hidden>
+    <section class="card stack">
+      <h1>درخواست خودروی ناموجود</h1>
+      <p class="muted">خودروی مورد نظرتان در فهرست نیست؟ بنویسید تا کارشناس پیگیری و با شما تماس بگیرد.</p>
+      <div id="req-mount"></div>
+      <div id="r-msg" role="status"></div>
+      <div id="r-list" class="stack"></div>
+    </section>
+    <section class="card stack">
+      <h1>ثبت شکایت</h1>
+      <p class="muted">شکایت شما یک کد پیگیری می‌گیرد و کارشناس مسئول به آن پاسخ می‌دهد.</p>
+      <form id="c-form" class="stack" novalidate>
+        <label>موضوع <input id="c-subject" type="text" maxlength="100" required></label>
+        <label>پروندهٔ مربوط (اختیاری) <select id="c-app"><option value="">بدون پرونده</option></select></label>
+        <label>شرح شکایت <textarea id="c-body" rows="5" maxlength="2000" required></textarea></label>
+        <button class="btn primary" type="submit">ثبت شکایت</button>
+      </form>
+      <div id="c-msg" role="status"></div>
+      <div id="c-list" class="stack"></div>
+    </section>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/labels.js"></script>
+<script src="/js/car-options.js"></script>
+<script src="/js/request-form.js"></script>
+<script src="/js/support-page.js"></script>
+<script src="/js/chat-widget.js"></script>
+</body>
+</html>

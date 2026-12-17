@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>پرونده‌های من | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row">
+    <a class="btn small" href="/#cars">خودروها</a>
+    <button class="btn small" id="logout" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="page">
+  <div>
+    <h1>پرونده‌های من</h1>
+    <p class="muted">وضعیت درخواست‌های خرید شما در اینجا نمایش داده می‌شود.</p>
+  </div>
+
+  <div id="denied" class="card" hidden>
+    <h2>ابتدا وارد شوید</h2>
+    <p class="muted">برای دیدن پرونده‌ها با شماره موبایل و کد پیامکی وارد شوید.</p>
+    <a class="btn primary" href="/login.html?next=%2Fpanel.html">ورود مشتری</a>
+  </div>
+
+  <section id="app" class="stack" hidden aria-labelledby="list-title">
+    <h2 id="list-title">درخواست‌ها</h2>
+    <div id="loading" class="loading" role="status">در حال بارگذاری...</div>
+    <div id="list-error" role="alert"></div>
+    <div id="empty" class="empty" hidden>هنوز درخواستی ثبت نکرده‌اید. یک خودرو را انتخاب کنید و در صفحه آن «ثبت درخواست خرید» را بزنید.</div>
+    <div id="applications" class="stack"></div>
+  </section>
+
+  <section id="pw-box" class="card stack" hidden aria-labelledby="pw-title">
+    <h2 id="pw-title">رمز عبور</h2>
+    <p class="muted" id="pw-hint">با تعیین رمز عبور، دفعات بعد بدون کد پیامکی هم می‌توانید وارد شوید.</p>
+    <form id="pw-form" class="stack" novalidate>
+      <label>رمز عبور جدید (حداقل ۸ نویسه)
+        <input id="new-pw" type="password" autocomplete="new-password" dir="ltr" minlength="8" maxlength="72" required>
+      </label>
+      <div id="pw-msg" role="status"></div>
+      <button class="btn primary" type="submit" id="pw-save">ذخیره رمز عبور</button>
+    </form>
+  </section>
+
+  <p class="muted">تماس: <a href="tel:+982191690904" dir="ltr">02191690904</a></p>
+  <p><a class="btn" href="/support.html">شکایت و درخواست خودروی ناموجود</a></p>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/labels.js"></script>
+<script src="/js/panel.js"></script>
+<script src="/js/chat-widget.js"></script>
+</body>
+</html>

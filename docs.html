@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>بارگذاری مدارک | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row"><a class="btn small" href="/panel.html">پرونده‌های من</a></div>
+</header>
+<main class="page">
+  <div>
+    <h1>بارگذاری مدارک</h1>
+    <p class="muted" id="car-line">هر مدرک را واضح و کامل عکس بگیرید و بارگذاری کنید.</p>
+  </div>
+  <div id="loading" class="loading" role="status">در حال بارگذاری...</div>
+  <div id="load-error" role="alert"></div>
+  <div id="notice" role="status"></div>
+  <div id="slots" class="stack"></div>
+  <section id="send-box" class="card stack" hidden>
+    <h2>ارسال مدارک</h2>
+    <p class="muted">بعد از بارگذاری همهٔ مدارک الزامی، آن‌ها را برای بررسی ارسال کنید.</p>
+    <button class="btn primary" id="send-btn" type="button">ارسال مدارک برای بررسی</button>
+    <div id="send-msg" role="status"></div>
+  </section>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/labels.js"></script>
+<script src="/js/docs.js"></script>
+<script src="/js/chat-widget.js"></script>
+</body>
+</html>

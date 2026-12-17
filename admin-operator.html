@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ابزار اپراتور | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row">
+    <span class="muted">پنل پشتیبان</span>
+    <a class="btn small" href="/admin/applications.html">پرونده‌ها</a>
+    <a class="btn small" href="/admin/leads.html">درخواست‌های کاتالوگ</a>
+    <a class="btn small" href="/admin/calls.html">تماس‌ها</a>
+    <a class="btn small" href="/admin/finance.html">مالی</a>
+    <a class="btn small" href="/admin/support.html">شکایات و درخواست‌ها</a>
+    <button class="btn small" id="logout" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="page">
+  <div>
+    <h1>ابزار اپراتور</h1>
+    <p class="muted">هنگام تماس با مشتری: کاتالوگ خودرو را برایش پیامک کنید یا درخواست خودروی ناموجودش را به‌جای او ثبت کنید.</p>
+  </div>
+
+  <div id="denied" class="card" hidden>
+    <h2>دسترسی مجاز نیست</h2>
+    <p id="denied-text" class="muted"></p>
+    <a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a>
+  </div>
+
+  <div id="app" class="stack" hidden>
+    <section class="card stack" aria-labelledby="cat-title">
+      <h2 id="cat-title">ارسال کاتالوگ خودرو</h2>
+      <label class="rf-field"><span class="f-label">شمارهٔ موبایل مشتری</span>
+        <input id="c-phone" type="text" inputmode="numeric" dir="ltr" maxlength="14" placeholder="09121234567"></label>
+      <label class="rf-field"><span class="f-label">نام مشتری (اختیاری)</span>
+        <input id="c-name" type="text" maxlength="80"></label>
+      <label class="rf-field"><span class="f-label">خودرو</span>
+        <select id="c-car"><option value="">در حال بارگذاری...</option></select></label>
+      <button class="btn primary" id="c-send" type="button">ارسال کاتالوگ با پیامک</button>
+      <div id="c-msg" role="status"></div>
+    </section>
+
+    <section class="card stack" aria-labelledby="req-title">
+      <h2 id="req-title">ثبت درخواست خودروی ناموجود برای مشتری</h2>
+      <label class="rf-field"><span class="f-label">شمارهٔ موبایل مشتری</span>
+        <input id="r-phone" type="text" inputmode="numeric" dir="ltr" maxlength="14" placeholder="09121234567"></label>
+      <label class="rf-field"><span class="f-label">نام مشتری (اختیاری)</span>
+        <input id="r-name" type="text" maxlength="80"></label>
+      <div id="req-mount"></div>
+    </section>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/car-options.js"></script>
+<script src="/js/request-form.js"></script>
+<script src="/js/admin-calls.js"></script>
+<script src="/js/admin-operator.js"></script>
+</body>
+</html>

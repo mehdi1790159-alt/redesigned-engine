@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشخصات خودرو | میعاد خودرو</title>
+<meta name="theme-color" content="#0A0A0B">
+<!--SEO_HEAD-->
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <nav class="nav" aria-label="منوی اصلی">
+    <a href="/#cars">بازگشت به خودروها</a>
+    <a href="tel:+982191690904">تماس</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div id="loading" class="loading" role="status">در حال بارگذاری...</div>
+  <div id="load-error" role="alert"></div>
+
+  <div id="content" class="detail-wrap" hidden>
+    <section class="card" aria-labelledby="car-title">
+      <img id="car-img" class="car-img" alt="" hidden>
+      <div id="car-img-ph" class="car-img placeholder">تصویر ثبت نشده</div>
+      <div id="car-thumbs" class="thumbs" hidden></div>
+      <span id="car-badge" class="badge"></span>
+      <h1 id="car-title"></h1>
+      <p id="car-specs" class="muted"></p>
+      <p id="car-price" class="price"></p>
+      <p id="car-desc"></p>
+      <a class="btn" href="tel:+982191690904">تماس برای اطلاعات بیشتر</a>
+    </section>
+
+    <section class="card" aria-labelledby="calc-title">
+      <h2 id="calc-title">ماشین‌حساب اقساط</h2>
+      <div id="no-plans" class="empty" hidden>هنوز طرح اقساطی فعالی ثبت نشده است. برای اطلاع از شرایط با ما تماس بگیرید.</div>
+
+      <div id="calc" class="stack" hidden>
+        <label>طرح اقساطی
+          <select id="plan"></select>
+        </label>
+        <p id="plan-desc" class="muted"></p>
+        <label>مبلغ پیش‌پرداخت (تومان)
+          <input id="down" type="text" inputmode="numeric" dir="ltr" autocomplete="off">
+        </label>
+        <p id="down-hint" class="muted"></p>
+        <label>مدت بازپرداخت (ماه)
+          <select id="months"></select>
+        </label>
+        <div id="calc-error" role="alert"></div>
+        <dl id="results" class="results" aria-live="polite" hidden>
+          <div><dt>مبلغ تسهیلات</dt><dd id="r-financed"></dd></div>
+          <div><dt>کل سود</dt><dd id="r-interest"></dd></div>
+          <div><dt>مجموع بازپرداخت</dt><dd id="r-total"></dd></div>
+          <div><dt>تعداد اقساط</dt><dd id="r-count"></dd></div>
+          <div><dt>مبلغ هر قسط</dt><dd id="r-installment"></dd></div>
+        </dl>
+        <p class="muted">این محاسبه تقریبی است و شرایط نهایی در قرارداد مشخص می‌شود.</p>
+      </div>
+    </section>
+
+    <section class="card" id="catalog-box" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">دریافت کاتالوگ با پیامک</h2>
+      <p class="muted" id="catalog-hint">فقط شماره موبایل خود را وارد کنید. بعد از تأیید با کد پیامکی، لینک کاتالوگ برایتان ارسال می‌شود.</p>
+      <form id="catalog-form" class="stack" novalidate>
+        <label id="c-phone-label">شماره موبایل
+          <input id="c-phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="09123456789" required>
+        </label>
+        <label class="check"><input id="c-terms" type="checkbox"> <span>با <a href="/terms.html" target="_blank" rel="noopener">قوانین</a> و <a href="/privacy.html" target="_blank" rel="noopener">حریم خصوصی</a> موافقم.</span></label>
+        <div id="c-msg" role="status"></div>
+        <button class="btn primary" id="c-send" type="submit">ارسال کاتالوگ</button>
+      </form>
+      <form id="c-code-form" class="stack" hidden novalidate>
+        <label>کد تأیید ۶ رقمی
+          <input id="c-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" required>
+        </label>
+        <div id="c-code-msg" role="status"></div>
+        <div class="row">
+          <button class="btn primary" id="c-verify" type="submit">تأیید و ارسال کاتالوگ</button>
+          <button class="btn" id="c-back" type="button">تغییر شماره</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="apply" aria-labelledby="apply-title">
+      <h2 id="apply-title">ثبت درخواست خرید</h2>
+      <p class="muted" id="apply-hint">نام و شماره موبایل خود را وارد کنید. بعد از تأیید با کد پیامکی، درخواست ثبت و لینک فرم‌ها برایتان ارسال می‌شود.</p>
+      <form id="apply-form" class="stack" novalidate>
+        <label>نام و نام خانوادگی
+          <input id="a-name" type="text" maxlength="60" autocomplete="name" required>
+        </label>
+        <label id="a-phone-label">شماره موبایل
+          <input id="a-phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="09123456789" required>
+        </label>
+        <label>نوع خرید
+          <select id="a-type">
+            <option value="installment">اقساطی (با شرایط محاسبه‌شده بالا)</option>
+            <option value="cash">نقدی</option>
+          </select>
+        </label>
+        <label class="check"><input id="a-agree" type="checkbox"> <span>با <a href="/terms.html" target="_blank" rel="noopener">قوانین</a> و <a href="/privacy.html" target="_blank" rel="noopener">حریم خصوصی</a> موافقم.</span></label>
+        <p id="a-terms" class="muted"></p>
+        <div id="a-msg" role="status"></div>
+        <button class="btn primary" id="a-send" type="submit">ثبت درخواست</button>
+      </form>
+      <form id="a-code-form" class="stack" hidden novalidate>
+        <label>کد تأیید ۶ رقمی
+          <input id="a-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" required>
+        </label>
+        <div id="a-code-msg" role="status"></div>
+        <div class="row">
+          <button class="btn primary" id="a-verify" type="submit">تأیید و ثبت درخواست</button>
+          <button class="btn" id="a-back" type="button">تغییر شماره</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/calc.js"></script>
+<script src="/js/car.js"></script>
+<script src="/js/chat-widget.js"></script>
+</body>
+</html>
