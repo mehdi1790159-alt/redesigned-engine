@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابداری | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row">
+    <span class="muted">پنل پشتیبان</span>
+    <a class="btn small" href="/admin/applications.html">پرونده‌ها</a>
+    <a class="btn small" href="/admin/finance.html">واحد مالی</a>
+    <a class="btn small" href="/admin/ledger.html">حسابداری</a>
+    <a class="btn small" href="/admin/receivables.html">مطالبات</a>
+    <a class="btn small" href="/admin/legal.html">واحد حقوقی</a>
+    <button class="btn small" id="logout" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="page">
+  <div>
+    <h1>حسابداری</h1>
+    <p class="muted">چت‌بات مالی با تأیید، اسناد، حساب‌ها، اشخاص و گزارش‌ها.</p>
+  </div>
+
+  <div id="denied" class="card" hidden>
+    <h2>دسترسی مجاز نیست</h2>
+    <p id="denied-text" class="muted"></p>
+    <a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a>
+  </div>
+
+  <div id="app" class="stack" hidden>
+    <div class="row" id="tabs">
+      <button class="btn small primary" type="button" data-tab="bot">چت‌بات مالی</button>
+      <button class="btn small" type="button" data-tab="entries">اسناد</button>
+      <button class="btn small" type="button" data-tab="accounts">سرفصل حساب‌ها</button>
+      <button class="btn small" type="button" data-tab="parties">اشخاص</button>
+      <button class="btn small" type="button" data-tab="reports">گزارش‌ها</button>
+    </div>
+    <section id="tab-bot" class="stack"></section>
+    <section id="tab-entries" class="stack" hidden></section>
+    <section id="tab-accounts" class="stack" hidden></section>
+    <section id="tab-parties" class="stack" hidden></section>
+    <section id="tab-reports" class="stack" hidden></section>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/jalali.js"></script>
+<script src="/js/admin-unit-kit.js"></script>
+<script src="/js/admin-ledger.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<main class="center">
+  <section class="card narrow" aria-labelledby="title">
+    <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+    <h1 id="title">ورود</h1>
+    <p id="sub" class="muted"></p>
+
+    <form id="phone-form" class="stack">
+      <label>شماره موبایل
+        <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="09123456789" required>
+      </label>
+      <label class="check" id="terms-row"><input id="terms" type="checkbox"> <span>با <a href="/terms.html" target="_blank" rel="noopener">قوانین</a> و <a href="/privacy.html" target="_blank" rel="noopener">حریم خصوصی</a> موافقم.</span></label>
+      <button class="btn primary" type="submit" id="phone-btn">دریافت کد تأیید</button>
+    </form>
+
+    <form id="code-form" class="stack" hidden>
+      <label>کد تأیید ۶ رقمی
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" required>
+      </label>
+      <button class="btn primary" type="submit" id="code-btn">ورود</button>
+      <button class="btn" type="button" id="back">تغییر شماره</button>
+    </form>
+
+    <form id="pw-form" class="stack" hidden>
+      <label>شماره موبایل
+        <input id="pw-phone" type="tel" inputmode="numeric" autocomplete="username" dir="ltr" placeholder="09123456789" required>
+      </label>
+      <label>رمز عبور
+        <input id="pw" type="password" autocomplete="current-password" dir="ltr" required>
+      </label>
+      <button class="btn primary" type="submit" id="pw-btn">ورود با رمز عبور</button>
+    </form>
+
+    <div class="row">
+      <button class="btn small" type="button" id="to-pw">ورود با رمز عبور</button>
+      <button class="btn small" type="button" id="to-code" hidden>ورود با کد پیامکی</button>
+    </div>
+
+    <div id="msg" role="status"></div>
+  </section>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/login.js"></script>
+<script src="/js/chat-widget.js"></script>
+</body>
+</html>

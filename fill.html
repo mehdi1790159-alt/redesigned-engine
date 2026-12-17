@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تکمیل و امضای فرم‌ها | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row">
+    <a class="btn small" href="/panel.html">پرونده‌های من</a>
+  </div>
+</header>
+
+<main class="page">
+  <div>
+    <h1>تکمیل و امضای فرم‌ها</h1>
+    <p class="muted" id="car-line">فرم‌ها را کامل کنید، امضا کنید و در پایان ارسال نمایید.</p>
+  </div>
+
+  <div id="loading" class="loading" role="status">در حال بارگذاری...</div>
+  <div id="load-error" role="alert"></div>
+  <div id="notice" role="status"></div>
+  <section id="variants" class="card stack" hidden aria-labelledby="variants-title">
+    <h2 id="variants-title">شرایط پرداخت این خودرو</h2>
+    <p class="muted">برای این خودرو چند حالت ثبت کرده‌اید. حالتی را که می‌خواهید نهایی شود انتخاب کنید.</p>
+    <div id="variants-list" class="stack"></div>
+  </section>
+  <div id="forms" class="stack"></div>
+
+  <section id="send-box" class="card stack" hidden aria-labelledby="send-title">
+    <h2 id="send-title">ارسال نهایی</h2>
+    <p class="muted">برای تأیید امضا، کدی پیامک می‌شود. بعد از وارد کردن کد، فرم‌ها برای بررسی ارسال می‌شوند.</p>
+    <button class="btn" id="code-btn" type="button">دریافت کد تأیید</button>
+    <form id="submit-form" class="stack" hidden novalidate>
+      <label>کد تأیید ۶ رقمی
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" required>
+      </label>
+      <button class="btn primary" id="submit-btn" type="submit">ارسال فرم‌ها</button>
+    </form>
+    <div id="send-msg" role="status"></div>
+  </section>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/labels.js"></script>
+<script src="/js/formcanvas.js"></script>
+<script src="/js/fill.js"></script>
+<script src="/js/chat-widget.js"></script>
+</body>
+</html>
