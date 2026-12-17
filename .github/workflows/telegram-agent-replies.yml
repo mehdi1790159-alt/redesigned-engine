@@ -1,0 +1,29 @@
+name: Deliver agent replies to Telegram
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  deliver:
+    if: |
+      (github.event_name == 'issues' && startsWith(github.event.issue.title, '[GROWTH]')) ||
+      (github.event_name == 'issue_comment' && startsWith(github.event.issue.title, '[TELEGRAM]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send marked manager reply
+        run: node .github/scripts/telegram-agent-replies.js
+        env:
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
+          GITHUB_ADMIN_LOGINS: ${{ secrets.GITHUB_ADMIN_LOGINS }}
