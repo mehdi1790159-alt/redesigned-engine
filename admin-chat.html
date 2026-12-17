@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دانش چت‌بات | میعاد خودرو</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row"><a class="btn small" href="/admin/applications.html">پرونده‌ها</a>
+    <a class="btn small" href="/admin/calls.html">تماس‌ها</a>
+    <a class="btn small" href="/admin/operator.html">ابزار اپراتور</a>
+    <a class="btn small" href="/admin/finance.html">مالی</a>
+    <a class="btn small" href="/admin/report.html">گزارش</a>
+    <a class="btn small" href="/admin/contract.html">قالب قرارداد</a></div>
+</header>
+<main class="page">
+  <div id="denied" class="card" hidden>
+    <h2>فقط مدیر</h2>
+    <a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a>
+  </div>
+  <div id="app" class="stack" hidden>
+    <h1>دانش چت‌بات</h1>
+    <p class="muted">برای هر پرسش، یک پاسخ و چند کلیدواژه بنویسید (کلمه‌هایی که متقاضی ممکن است بنویسد، با فاصله). ربات پاسخ نزدیک‌ترین پرسش را می‌دهد.</p>
+    <section class="card stack">
+      <h2>پرسش و پاسخ جدید</h2>
+      <label>پرسش <input id="n-q" type="text" maxlength="200"></label>
+      <label>کلیدواژه‌ها <input id="n-k" type="text" maxlength="400"></label>
+      <label>پاسخ <textarea id="n-a" rows="4" maxlength="1500"></textarea></label>
+      <button class="btn primary" id="n-add" type="button">افزودن</button>
+      <div id="n-msg" role="status"></div>
+    </section>
+    <h2>سؤال‌هایی که ربات جوابش را نداشت</h2>
+    <div id="un" class="stack"></div>
+    <h2>پرسش‌های ثبت‌شده</h2>
+    <div id="kb" class="stack"></div>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/admin-calls.js"></script>
+<script src="/js/admin-chat.js"></script>
+</body>
+</html>

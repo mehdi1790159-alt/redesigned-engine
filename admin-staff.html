@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کارکنان | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row">
+    <span class="muted">پنل پشتیبان</span>
+    <a class="btn small" href="/admin/cars.html">خودروها</a>
+    <a class="btn small" href="/admin/plans.html">طرح‌های اقساطی</a>
+    <a class="btn small" href="/admin/leads.html">درخواست‌ها</a>
+    <a class="btn small" href="/admin/applications.html">پرونده‌ها</a>
+    <a class="btn small" href="/admin/calls.html">تماس‌ها</a>
+    <a class="btn small" href="/admin/operator.html">ابزار اپراتور</a>
+    <a class="btn small" href="/admin/finance.html">مالی</a>
+    <a class="btn small" href="/admin/report.html">گزارش</a>
+    <a class="btn small" href="/admin/contract.html">قالب قرارداد</a>
+    <a class="btn small" href="/admin/staff.html">کارکنان</a>
+    <a class="btn small" href="/admin/roles.html">نقش‌ها</a>
+    <button class="btn small" id="logout" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="page">
+  <div>
+    <h1>کارکنان</h1>
+    <p class="muted">کارمندان را اضافه کنید، نقش بدهید یا غیرفعال کنید.</p>
+  </div>
+
+  <div id="denied" class="card" hidden>
+    <h2>دسترسی مجاز نیست</h2>
+    <p id="denied-text" class="muted"></p>
+    <a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a>
+  </div>
+
+  <section id="app" class="stack" hidden>
+    <form id="staff-form" class="card stack" novalidate>
+      <h2>افزودن کارمند</h2>
+      <label>نام و نام خانوادگی
+        <input id="s-name" type="text" maxlength="60" required>
+      </label>
+      <label>شمارهٔ موبایل
+        <input id="s-phone" type="tel" inputmode="numeric" dir="ltr" placeholder="09123456789" required>
+      </label>
+      <label>نقش
+        <select id="s-role"></select>
+      </label>
+      <p class="muted">کارمند با همین شماره و کد پیامکی از بخش «ورود کارکنان» وارد می‌شود.</p>
+      <div id="form-msg" role="status"></div>
+      <button class="btn primary" id="save" type="submit">افزودن</button>
+    </form>
+    <h2>کارکنان</h2>
+    <div id="loading" class="loading" role="status">در حال بارگذاری...</div>
+    <div id="list-error" role="alert"></div>
+    <div id="empty" class="empty" hidden>هنوز کارمندی اضافه نشده است.</div>
+    <div id="staff" class="stack"></div>
+  </section>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/admin-calls.js"></script>
+<script src="/js/admin-staff.js"></script>
+</body>
+</html>

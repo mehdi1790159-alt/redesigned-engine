@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چاپ چک | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  .ck-stage { display: none; }
+  .ck-sheet { position: relative; overflow: hidden; page-break-after: always; break-after: page; background: #fff; color: #000; font-family: Tahoma, 'Vazirmatn', sans-serif; direction: rtl; }
+  .ck-f { position: absolute; white-space: nowrap; line-height: 1; }
+  .ck-test .ck-sheet { outline: 0.3mm dashed #888; }
+  .ck-test .ck-f { outline: 0.2mm solid #c00; }
+  .ck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
+  @media print {
+    @page { margin: 0; size: var(--ck-w, 175mm) var(--ck-h, 87mm); }
+    html, body { background: #fff !important; margin: 0; padding: 0; }
+    body > *:not(.ck-stage) { display: none !important; }
+    .ck-stage { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar noprint">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row">
+    <span class="muted">پنل پشتیبان</span>
+    <a class="btn small" href="/admin/applications.html">پرونده‌ها</a>
+    <button class="btn small" id="logout" type="button" hidden>خروج</button>
+  </div>
+</header>
+<main class="page">
+  <div class="noprint">
+    <h1>چاپ چک (پرینتر سوزنی)</h1>
+    <p class="muted">همهٔ چک‌های اقساط از روی قرارداد صادرشده ساخته می‌شود. ابتدا یک‌بار «چاپ آزمایشی» را روی کاغذ ساده بزنید و روی یک برگ چک خالی بگذارید، موقعیت فیلدها را تنظیم کنید و بعد روی برگ اصلی چاپ کنید.</p>
+  </div>
+  <div id="denied" class="card" hidden><h2>دسترسی مجاز نیست</h2><p id="denied-text" class="muted"></p><a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a></div>
+  <div id="app" class="stack noprint" hidden></div>
+</main>
+<div class="ck-stage" id="stage"></div>
+<script src="/js/api.js"></script>
+<script src="/js/jalali.js"></script>
+<script src="/js/admin-cheque.js"></script>
+</body>
+</html>

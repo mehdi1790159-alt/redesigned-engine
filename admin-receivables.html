@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطالبات | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row">
+    <span class="muted">پنل پشتیبان</span>
+    <a class="btn small" href="/admin/applications.html">پرونده‌ها</a>
+    <a class="btn small" href="/admin/finance.html">واحد مالی</a>
+    <a class="btn small" href="/admin/ledger.html">حسابداری</a>
+    <a class="btn small" href="/admin/receivables.html">مطالبات</a>
+    <a class="btn small" href="/admin/legal.html">واحد حقوقی</a>
+    <button class="btn small" id="logout" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="page">
+  <div>
+    <h1>مطالبات</h1>
+    <p class="muted">پیگیری مطالبات مشتریان و سایر اشخاص، قول‌وقرارها و وصول.</p>
+  </div>
+
+  <div id="denied" class="card" hidden>
+    <h2>دسترسی مجاز نیست</h2>
+    <p id="denied-text" class="muted"></p>
+    <a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a>
+  </div>
+
+  <div id="app" class="stack" hidden>
+    <div class="row" id="tabs">
+      <button class="btn small primary" type="button" data-tab="today">پیگیری امروز</button>
+      <button class="btn small" type="button" data-tab="list">همهٔ مطالبات</button>
+      <button class="btn small" type="button" data-tab="aging">سن بدهی</button>
+      <button class="btn small" type="button" data-tab="new">مطالبهٔ جدید</button>
+    </div>
+    <section id="tab-today" class="stack"></section>
+    <section id="tab-list" class="stack" hidden></section>
+    <section id="tab-aging" class="stack" hidden></section>
+    <section id="tab-new" class="stack" hidden></section>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/jalali.js"></script>
+<script src="/js/admin-unit-kit.js"></script>
+<script src="/js/admin-receivables.js"></script>
+</body>
+</html>

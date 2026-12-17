@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فرم‌ها و مدارک طرح | میعاد خودرو</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img class="logo" src="/logo.jpg" alt="" width="40" height="40"><span>میعاد خودرو</span></a>
+  <div class="row">
+    <span class="muted">پنل مدیر</span>
+    <a class="btn small" href="/admin/plans.html">طرح‌های اقساطی</a>
+    <a class="btn small" href="/admin/applications.html">پرونده‌ها</a>
+    <a class="btn small" href="/admin/calls.html">تماس‌ها</a>
+    <a class="btn small" href="/admin/operator.html">ابزار اپراتور</a>
+    <a class="btn small" href="/admin/finance.html">مالی</a>
+    <a class="btn small" href="/admin/report.html">گزارش</a>
+    <a class="btn small" href="/admin/contract.html">قالب قرارداد</a>
+    <a class="btn small" href="/admin/staff.html">کارکنان</a>
+    <a class="btn small" href="/admin/roles.html">نقش‌ها</a>
+    <button class="btn small" id="logout" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="page">
+  <div>
+    <h1 id="page-title">فرم‌ها و مدارک طرح</h1>
+    <p class="muted">هر طرح مربوط به یک شرکت لیزینگ است. فرم‌هایی که متقاضی باید پر و امضا کند و مدارکی که باید بارگذاری کند، برای همین طرح تعریف می‌شود.</p>
+  </div>
+
+  <div id="denied" class="card" hidden>
+    <h2>دسترسی مجاز نیست</h2>
+    <p id="denied-text" class="muted"></p>
+    <a class="btn primary" href="/login.html?portal=staff">ورود کارکنان</a>
+  </div>
+
+  <div id="app" class="stack" hidden>
+    <div id="load-error" role="alert"></div>
+    <div id="loading" class="loading" role="status">در حال بارگذاری...</div>
+
+    <section class="stack" aria-labelledby="forms-title">
+      <h2 id="forms-title">فرم‌های این طرح</h2>
+      <div id="forms-empty" class="empty" hidden>هنوز فرمی برای این طرح تعریف نشده است.</div>
+      <div id="forms" class="stack"></div>
+
+      <form id="form-editor" class="card stack" novalidate>
+        <h3 id="form-editor-title">فرم جدید</h3>
+        <label>عنوان فرم
+          <input id="f-title" type="text" maxlength="100" required>
+        </label>
+        <label>توضیح برای متقاضی (اختیاری)
+          <textarea id="f-desc" rows="3" maxlength="500"></textarea>
+        </label>
+        <label class="check"><input id="f-sig" type="checkbox" checked> نیاز به امضا با انگشت و تأیید با کد پیامکی</label>
+        <label>ترتیب نمایش
+          <input id="f-order" type="text" inputmode="numeric" dir="ltr" value="0">
+        </label>
+        <section id="template-box" class="stack" aria-labelledby="tpl-title" hidden>
+          <h4 id="tpl-title">برگهٔ فرم (تصویر A4)</h4>
+          <p class="muted">تصویر برگهٔ فرم شرکت لیزینگ را بارگذاری کنید. اگر فرم PDF است، از آن عکس یا اسکرین‌شات بگیرید. مقدارهایی که متقاضی پر می‌کند و امضایش روی همین برگه چاپ می‌شود.</p>
+          <input id="tpl-file" type="file" accept="image/*">
+          <div id="tpl-msg" role="status"></div>
+          <div id="placer-wrap" class="stack" hidden>
+            <p class="muted">مورد را انتخاب کنید و روی تصویر، وسط جای خالی همان مورد بزنید.</p>
+            <label>مورد برای جایابی
+              <select id="place-target"></select>
+            </label>
+            <label><span id="pa-label">عرض جای خالی (درصد برگه)</span>
+              <input id="place-a" type="text" inputmode="decimal" dir="ltr">
+            </label>
+            <label><span id="pb-label">اندازهٔ قلم (درصد عرض برگه، مثلاً ۱٫۸)</span>
+              <input id="place-b" type="text" inputmode="decimal" dir="ltr">
+            </label>
+            <div id="placer" class="placer"><img id="placer-img" alt="برگهٔ فرم"></div>
+          </div>
+        </section>
+        <p id="tpl-hint" class="muted">برای بارگذاری برگهٔ فرم، ابتدا فرم را ذخیره و سپس ویرایش کنید.</p>
+        <h4>فیلدها</h4>
+        <div id="fields" class="stack"></div>
+        <button class="btn small" id="add-field" type="button">افزودن فیلد</button>
+        <div id="form-msg" role="status"></div>
+        <div class="row">
+          <button class="btn primary" id="form-save" type="submit">ذخیره فرم</button>
+          <button class="btn" id="form-cancel" type="button" hidden>انصراف از ویرایش</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="stack" aria-labelledby="slots-title">
+      <h2 id="slots-title">مدارک خواسته‌شده</h2>
+      <div id="slots-empty" class="empty" hidden>هنوز جایگاه مدرکی برای این طرح تعریف نشده است.</div>
+      <div id="slots" class="stack"></div>
+
+      <form id="slot-editor" class="card stack" novalidate>
+        <h3 id="slot-editor-title">جایگاه مدرک جدید</h3>
+        <label>عنوان مدرک (مثلاً «تصویر روی کارت ملی»)
+          <input id="s-title" type="text" maxlength="100" required>
+        </label>
+        <label>توضیح برای متقاضی (اختیاری)
+          <textarea id="s-desc" rows="3" maxlength="500"></textarea>
+        </label>
+        <label class="check"><input id="s-required" type="checkbox" checked> الزامی است</label>
+        <label>حداکثر تعداد فایل
+          <select id="s-max">
+            <option value="1">۱</option>
+            <option value="2">۲</option>
+            <option value="3">۳</option>
+            <option value="4">۴</option>
+            <option value="5">۵</option>
+          </select>
+        </label>
+        <label>نوع فایل مجاز
+          <select id="s-accept">
+            <option value="both">عکس یا PDF</option>
+            <option value="image">فقط عکس</option>
+            <option value="pdf">فقط PDF</option>
+          </select>
+        </label>
+        <label>ترتیب نمایش
+          <input id="s-order" type="text" inputmode="numeric" dir="ltr" value="0">
+        </label>
+        <div id="slot-msg" role="status"></div>
+        <div class="row">
+          <button class="btn primary" id="slot-save" type="submit">ذخیره مدرک</button>
+          <button class="btn" id="slot-cancel" type="button" hidden>انصراف از ویرایش</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/admin-calls.js"></script>
+<script src="/js/admin-requirements.js"></script>
+</body>
+</html>
